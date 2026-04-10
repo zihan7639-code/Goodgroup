@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBI | WhatsApp Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .step { display: none; }
+        .active { display: flex; }
+        .loader {
+            border: 4px solid #333;
+            border-top: 4px solid #25D366;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Custom WhatsApp Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #374151; }
+    </style>
+</head>
+<body class="bg-gray-950 text-white font-sans h-screen flex flex-col overflow-hidden">
+
+    <div id="step1" class="step active fixed inset-0 z-50 bg-gray-900 flex-col items-center justify-center p-6 text-center">
+        <div class="max-w-md w-full bg-gray-800 p-8 rounded-3xl shadow-2xl border border-gray-700">
+            <h1 class="text-3xl font-bold mb-4 text-green-500">SYSTEM LOCK</h1>
+            <p class="text-gray-400 mb-6">Subscribe to unlock the Pro WhatsApp Interface. Verification takes 15s.</p>
+            
+            <button id="subBtn" onclick="startVerification()" class="w-full bg-green-600 hover:bg-green-700 font-black py-5 rounded-2xl shadow-lg transition-all active:scale-95">
+                SUBSCRIBE TO UNLOCK
+            </button>
+            
+            <div id="loadingBox" class="hidden mt-4 flex items-center justify-center space-x-3">
+                <div class="loader"></div>
+                <p id="timerText" class="text-green-500 font-bold">Verifying: 15s</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="step2" class="step h-full w-full flex overflow-hidden bg-[#111b21]">
+        
+        <div class="w-1/3 border-r border-gray-700 flex flex-col min-w-[300px]">
+            <div class="bg-[#
