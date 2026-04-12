@@ -11,12 +11,13 @@
         .active-tab { color: #00a884; border-bottom: 3px solid #00a884; }
         .chat-row { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #222d34; background: #111b21; }
         .avatar { width: 48px; height: 48px; border-radius: 50%; margin-right: 15px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #6a7175; }
-        .fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; background: #00a884; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 10; }
+        
+        /* Floating "Add Someone" Button */
+        .fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; background: #00a884; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 10; cursor: pointer; }
         
         /* Lock Overlay */
         .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 27, 33, 0.98); display: flex; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(8px); }
         .modal { background: #222d34; width: 90%; max-width: 360px; border-radius: 28px; padding: 30px; text-align: center; border: 1px solid #00a884; }
-        .progress-bar { background: #00a884; height: 100%; width: 0%; transition: linear; }
     </style>
 </head>
 <body>
@@ -27,46 +28,40 @@
             <div class="flex gap-5"><span>🔍</span><span>⋮</span></div>
         </div>
         <div class="flex justify-around text-xs font-bold uppercase tracking-widest text-gray-400">
-            <div class="pb-3 w-1/4 text-center active-tab" id="chatTab" onclick="showChats()">Chats</div>
-            <div class="pb-3 w-1/4 text-center" id="statusTab" onclick="showStatus()">Status</div>
+            <div class="pb-3 w-1/4 text-center active-tab">Chats</div>
+            <div class="pb-3 w-1/4 text-center">Status</div>
             <div class="pb-3 w-1/4 text-center">Calls</div>
         </div>
     </div>
 
-    <div id="content" class="overflow-y-auto h-full pb-24">
-        <div id="chatList">
-            <div class="chat-row">
-                <div class="avatar">👑</div>
-                <div class="flex-1">
-                    <div class="flex justify-between"><span class="font-bold">Pro Admin</span><span class="text-xs text-green-500">11:45 AM</span></div>
-                    <p class="text-sm text-gray-400">Unlock to see live messages...</p>
-                </div>
+    <div class="overflow-y-auto h-full pb-24">
+        <div class="chat-row">
+            <div class="avatar">👑</div>
+            <div class="flex-1">
+                <div class="flex justify-between"><span class="font-bold">Pro Admin</span><span class="text-xs text-green-500">Online</span></div>
+                <p class="text-sm text-gray-400">Welcome to the Pro Version!</p>
             </div>
-            
-            <div class="p-2 mt-2 border-t border-gray-800">
-                <p class="text-xs text-gray-500 px-4 mb-2">LIVE GLOBAL CHAT</p>
-                <script id="cid0020000384462217769" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 100%;height: 350px;">{"handle":"wapro-chat","arch":"js","styles":{"a":"00a884","b":100,"c":"FFFFFF","d":"FFFFFF","k":"00a884","l":"202c33","m":"202c33","n":"FFFFFF","p":"10","q":"00a884","r":100,"t":0,"fpos":"st","pos":"st","u":0,"cv":1,"cvbg":"00a884","cvw":75,"cvh":30,"scrollbar":"00a884"}}</script>
-            </div>
+        </div>
+        
+        <div class="p-2 mt-2 border-t border-gray-800">
+            <p class="text-xs text-gray-500 px-4 mb-2 uppercase">Global Community Chat</p>
+            <script id="cid0020000384462217769" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 100%;height: 350px;">{"handle":"wapro-chat","arch":"js","styles":{"a":"00a884","b":100,"c":"FFFFFF","d":"FFFFFF","k":"00a884","l":"202c33","m":"202c33","n":"FFFFFF","p":"10","q":"00a884","r":100,"t":0,"fpos":"st","pos":"st","u":0,"cv":1,"cvbg":"00a884","cvw":75,"cvh":30,"scrollbar":"00a884"}}</script>
         </div>
     </div>
 
-    <div class="fab">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    <div class="fab" onclick="addSomeone()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
     </div>
 
     <div class="overlay" id="overlay">
         <div class="modal">
-            <div class="text-5xl mb-4">🛡️</div>
-            <h2 class="text-xl font-bold text-white mb-2">System Locked</h2>
-            <p class="text-sm text-gray-400 mb-6">Subscribe to <b>Ultra-wk8ed</b> on YouTube to unlock the Pro interface and Global Chat.</p>
-            
+            <div class="text-5xl mb-4">🔒</div>
+            <h2 class="text-xl font-bold text-white mb-2">Verification Required</h2>
+            <p class="text-sm text-gray-400 mb-6">Subscribe to <b>Ultra-wk8ed</b> to unlock the "Add Someone" feature and Global Chat.</p>
             <button onclick="unlock()" id="btn" class="w-full bg-green-500 text-black font-bold py-4 rounded-full uppercase">Subscribe to Unlock</button>
-            
             <div id="load" class="hidden mt-6">
-                <div class="w-full bg-gray-700 h-1.5 rounded-full overflow-hidden">
-                    <div id="bar" class="progress-bar"></div>
-                </div>
-                <p class="text-xs text-green-500 mt-3 font-mono">ENCRYPTING CONNECTION...</p>
+                <div class="w-full bg-gray-700 h-1.5 rounded-full overflow-hidden"><div id="bar" style="background:#00a884; height:100%; width:0%; transition:15s linear;"></div></div>
+                <p class="text-xs text-green-500 mt-3 font-mono">UNLOCKING PRO FEATURES...</p>
             </div>
         </div>
     </div>
@@ -76,20 +71,18 @@
             window.open('https://www.youtube.com/@Ultra-wk8ed', '_blank');
             document.getElementById('btn').classList.add('hidden');
             document.getElementById('load').classList.remove('hidden');
-
-            let w = 0;
-            let iv = setInterval(() => {
-                w += (100/15);
-                document.getElementById('bar').style.width = w + '%';
-                if(w >= 100) {
-                    clearInterval(iv);
-                    document.getElementById('overlay').style.display = 'none';
-                }
-            }, 1000);
+            document.getElementById('bar').style.width = "100%";
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+            }, 15000);
         }
 
-        function showStatus() {
-            alert("Unlock the app first to view Status updates!");
+        // The "Add Someone" Feature
+        function addSomeone() {
+            let num = prompt("Enter phone number with country code (e.g. 88017...):");
+            if(num) {
+                window.location.href = "https://wa.me/" + num;
+            }
         }
     </script>
 </body>
