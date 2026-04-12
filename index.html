@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBI | WhatsApp Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #111827; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: sans-serif; }
+        .card { background-color: #1f2937; padding: 2.5rem; border-radius: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; width: 90%; max-width: 400px; border: 1px solid #374151; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="text-3xl font-bold text-green-500 mb-4 tracking-tight">SYSTEM LOCK</h1>
+        <p class="text-gray-400 mb-8 leading-relaxed">Subscribe to unlock the Pro WhatsApp Interface. Verification takes 15s.</p>
+        
+        <button onclick="startVerify()" id="mainBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-xl transition-all active:scale-95 shadow-lg">
+            SUBSCRIBE TO UNLOCK
+        </button>
+
+        <p id="timer" class="hidden mt-4 text-yellow-500 font-mono text-sm">Verifying: 15s...</p>
+    </div>
+
+    <script>
+        function startVerify() {
+            // 1. Open YouTube
+            window.open('https://www.youtube.com/@Ultra-wk8ed', '_blank');
+
+            // 2. Change Button look
+            const btn = document.getElementById('mainBtn');
+            const timerText = document.getElementById('timer');
+            
+            btn.innerText = "WAITING FOR VERIFICATION...";
+            btn.style.opacity = "0.5";
+            btn.disabled = true;
+            timerText.classList.remove('hidden');
+
+            // 3. Start Timer
+            let seconds = 15;
+            let countdown = setInterval(() => {
+                seconds--;
+                timerText.innerText = "Verifying: " + seconds + "s...";
+                
+                if (seconds <= 0) {
+                    clearInterval(countdown);
+                    // 4. UNLOCK! Put your target link here
+                    window.location.href = "https://your-final-link.com"; 
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
