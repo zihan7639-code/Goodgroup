@@ -3,46 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DBI | WhatsApp Pro</title>
+    <title>WhatsApp Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #111827; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: sans-serif; }
-        .card { background-color: #1f2937; padding: 2.5rem; border-radius: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; width: 90%; max-width: 400px; border: 1px solid #374151; }
+        body { background-color: #0b141a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; margin: 0; overflow: hidden; }
+        .wa-header { background-color: #202c33; padding: 10px 16px; display: flex; align-items: center; color: #e9edef; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+        .chat-area { background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); background-color: #0b141a; height: calc(100vh - 60px); padding: 20px; display: flex; flex-direction: column; }
+        .msg { background-color: #202c33; color: #e9edef; padding: 8px 12px; border-radius: 8px; max-width: 80%; margin-bottom: 12px; font-size: 14px; position: relative; }
+        .msg-lock { background-color: #182229; border: 1px solid #00a884; color: #00a884; text-align: center; border-radius: 10px; padding: 15px; margin-top: auto; margin-bottom: 50px; }
+        .btn-unlock { background-color: #00a884; color: #111b21; font-weight: bold; width: 100%; padding: 12px; border-radius: 20px; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1 class="text-3xl font-bold text-green-500 mb-4 tracking-tight">SYSTEM LOCK</h1>
-        <p class="text-gray-400 mb-8 leading-relaxed">Subscribe to unlock the Pro WhatsApp Interface. Verification takes 15s.</p>
-        
-        <button onclick="startVerify()" id="mainBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-xl transition-all active:scale-95 shadow-lg uppercase tracking-wider">
-            Subscribe to Unlock
-        </button>
 
-        <p id="timer" class="hidden mt-6 text-yellow-500 font-mono text-sm font-bold">VERIFYING: 15s...</p>
+    <div class="wa-header">
+        <div class="w-10 h-10 bg-gray-500 rounded-full mr-3"></div>
+        <div>
+            <h1 class="font-bold text-lg">WhatsApp Pro Support</h1>
+            <p class="text-xs text-gray-400">Online</p>
+        </div>
+    </div>
+
+    <div class="chat-area">
+        <div class="msg">Welcome to WhatsApp Pro Edition.</div>
+        <div class="msg">To access the premium features, background themes, and hidden settings, you must verify your subscription.</div>
+
+        <div class="msg-lock" id="lockBox">
+            <h2 class="font-bold mb-2">INTERFACE LOCKED</h2>
+            <p class="text-sm text-gray-300">Subscribe to @Ultra-wk8ed to unlock.</p>
+            
+            <button onclick="startUnlock()" id="mainBtn" class="btn-unlock">
+                Click to Unlock
+            </button>
+            
+            <div id="timerArea" class="hidden mt-4">
+                <p class="text-white text-sm font-mono">Unlocking Features: <span id="seconds">15</span>s</p>
+                <div class="w-full bg-gray-700 h-1 mt-2 rounded">
+                    <div id="bar" class="bg-green-500 h-1 w-0 transition-all duration-1000"></div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-        function startVerify() {
-            // 1. Opens your YouTube channel
+        function startUnlock() {
+            // Open YouTube
             window.open('https://www.youtube.com/@Ultra-wk8ed', '_blank');
 
             const btn = document.getElementById('mainBtn');
-            const timerText = document.getElementById('timer');
+            const timerArea = document.getElementById('timerArea');
+            const secSpan = document.getElementById('seconds');
+            const bar = document.getElementById('bar');
             
-            btn.innerText = "WAITING...";
-            btn.style.opacity = "0.5";
-            btn.disabled = true;
-            timerText.classList.remove('hidden');
+            btn.classList.add('hidden');
+            timerArea.classList.remove('hidden');
 
-            let seconds = 15;
+            let timeLeft = 15;
+            let progress = 0;
+
             let countdown = setInterval(() => {
-                seconds--;
-                timerText.innerText = "VERIFYING: " + seconds + "s...";
+                timeLeft--;
+                progress += (100/15);
                 
-                if (seconds <= 0) {
+                secSpan.innerText = timeLeft;
+                bar.style.width = progress + "%";
+                
+                if (timeLeft <= 0) {
                     clearInterval(countdown);
-                    // 2. REDIRECTS TO YOUR WHATSAPP NUMBER
                     window.location.href = "https://wa.me/8801729125585"; 
                 }
             }, 1000);
