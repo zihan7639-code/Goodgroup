@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center h-screen">
+    <div class="text-center p-8 bg-gray-800 rounded-lg shadow-xl">
+        <h1 class="text-2xl font-bold mb-4">Verification Required</h1>
+        <p class="mb-6">Please subscribe to continue</p>
+        
+        <button onclick="start()" id="btn" class="bg-red-600 px-8 py-3 rounded-full font-bold hover:bg-red-700 transition">
+            SUBSCRIBE TO UNLOCK
+        </button>
+
+        <div id="loader" class="hidden mt-4 text-yellow-400">Verifying... please wait 10s</div>
+    </div>
+
+    <script>
+        function start() {
+            window.open('https://www.youtube.com/@Ultra-wk8ed', '_blank');
+            document.getElementById('btn').innerText = "Processing...";
+            document.getElementById('loader').classList.remove('hidden');
+            
+            setTimeout(() => {
+                alert("Verified! Redirecting...");
+                window.location.href = "https://google.com"; // Put your final link here
+            }, 10000);
+        }
+    </script>
+</body>
+</html>
