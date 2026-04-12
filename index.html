@@ -6,73 +6,90 @@
     <title>WhatsApp Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #0b141a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; margin: 0; overflow: hidden; }
-        .wa-header { background-color: #202c33; padding: 10px 16px; display: flex; align-items: center; color: #e9edef; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
-        .chat-area { background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); background-color: #0b141a; height: calc(100vh - 60px); padding: 20px; display: flex; flex-direction: column; }
-        .msg { background-color: #202c33; color: #e9edef; padding: 8px 12px; border-radius: 8px; max-width: 80%; margin-bottom: 12px; font-size: 14px; position: relative; }
-        .msg-lock { background-color: #182229; border: 1px solid #00a884; color: #00a884; text-align: center; border-radius: 10px; padding: 15px; margin-top: auto; margin-bottom: 50px; }
-        .btn-unlock { background-color: #00a884; color: #111b21; font-weight: bold; width: 100%; padding: 12px; border-radius: 20px; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        body { background-color: #111b21; font-family: 'Segoe UI', Helvetica, sans-serif; color: #e9edef; margin: 0; height: 100vh; overflow: hidden; }
+        .wa-dark { background-color: #202c33; position: sticky; top: 0; z-index: 20; }
+        .active-tab { color: #00a884; border-bottom: 3px solid #00a884; }
+        .chat-row { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #222d34; background: #111b21; }
+        .avatar { width: 48px; height: 48px; border-radius: 50%; margin-right: 15px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #6a7175; }
+        .fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; background: #00a884; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 10; }
+        
+        /* Lock Overlay */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 27, 33, 0.98); display: flex; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(8px); }
+        .modal { background: #222d34; width: 90%; max-width: 360px; border-radius: 28px; padding: 30px; text-align: center; border: 1px solid #00a884; }
+        .progress-bar { background: #00a884; height: 100%; width: 0%; transition: linear; }
     </style>
 </head>
 <body>
 
-    <div class="wa-header">
-        <div class="w-10 h-10 bg-gray-500 rounded-full mr-3"></div>
-        <div>
-            <h1 class="font-bold text-lg">WhatsApp Pro Support</h1>
-            <p class="text-xs text-gray-400">Online</p>
+    <div class="wa-dark pt-4">
+        <div class="flex justify-between px-4 mb-4">
+            <h1 class="text-xl font-semibold text-gray-300">WhatsApp Pro</h1>
+            <div class="flex gap-5"><span>🔍</span><span>⋮</span></div>
+        </div>
+        <div class="flex justify-around text-xs font-bold uppercase tracking-widest text-gray-400">
+            <div class="pb-3 w-1/4 text-center active-tab" id="chatTab" onclick="showChats()">Chats</div>
+            <div class="pb-3 w-1/4 text-center" id="statusTab" onclick="showStatus()">Status</div>
+            <div class="pb-3 w-1/4 text-center">Calls</div>
         </div>
     </div>
 
-    <div class="chat-area">
-        <div class="msg">Welcome to WhatsApp Pro Edition.</div>
-        <div class="msg">To access the premium features, background themes, and hidden settings, you must verify your subscription.</div>
-
-        <div class="msg-lock" id="lockBox">
-            <h2 class="font-bold mb-2">INTERFACE LOCKED</h2>
-            <p class="text-sm text-gray-300">Subscribe to @Ultra-wk8ed to unlock.</p>
-            
-            <button onclick="startUnlock()" id="mainBtn" class="btn-unlock">
-                Click to Unlock
-            </button>
-            
-            <div id="timerArea" class="hidden mt-4">
-                <p class="text-white text-sm font-mono">Unlocking Features: <span id="seconds">15</span>s</p>
-                <div class="w-full bg-gray-700 h-1 mt-2 rounded">
-                    <div id="bar" class="bg-green-500 h-1 w-0 transition-all duration-1000"></div>
+    <div id="content" class="overflow-y-auto h-full pb-24">
+        <div id="chatList">
+            <div class="chat-row">
+                <div class="avatar">👑</div>
+                <div class="flex-1">
+                    <div class="flex justify-between"><span class="font-bold">Pro Admin</span><span class="text-xs text-green-500">11:45 AM</span></div>
+                    <p class="text-sm text-gray-400">Unlock to see live messages...</p>
                 </div>
+            </div>
+            
+            <div class="p-2 mt-2 border-t border-gray-800">
+                <p class="text-xs text-gray-500 px-4 mb-2">LIVE GLOBAL CHAT</p>
+                <script id="cid0020000384462217769" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 100%;height: 350px;">{"handle":"wapro-chat","arch":"js","styles":{"a":"00a884","b":100,"c":"FFFFFF","d":"FFFFFF","k":"00a884","l":"202c33","m":"202c33","n":"FFFFFF","p":"10","q":"00a884","r":100,"t":0,"fpos":"st","pos":"st","u":0,"cv":1,"cvbg":"00a884","cvw":75,"cvh":30,"scrollbar":"00a884"}}</script>
+            </div>
+        </div>
+    </div>
+
+    <div class="fab">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <div class="text-5xl mb-4">🛡️</div>
+            <h2 class="text-xl font-bold text-white mb-2">System Locked</h2>
+            <p class="text-sm text-gray-400 mb-6">Subscribe to <b>Ultra-wk8ed</b> on YouTube to unlock the Pro interface and Global Chat.</p>
+            
+            <button onclick="unlock()" id="btn" class="w-full bg-green-500 text-black font-bold py-4 rounded-full uppercase">Subscribe to Unlock</button>
+            
+            <div id="load" class="hidden mt-6">
+                <div class="w-full bg-gray-700 h-1.5 rounded-full overflow-hidden">
+                    <div id="bar" class="progress-bar"></div>
+                </div>
+                <p class="text-xs text-green-500 mt-3 font-mono">ENCRYPTING CONNECTION...</p>
             </div>
         </div>
     </div>
 
     <script>
-        function startUnlock() {
-            // Open YouTube
+        function unlock() {
             window.open('https://www.youtube.com/@Ultra-wk8ed', '_blank');
+            document.getElementById('btn').classList.add('hidden');
+            document.getElementById('load').classList.remove('hidden');
 
-            const btn = document.getElementById('mainBtn');
-            const timerArea = document.getElementById('timerArea');
-            const secSpan = document.getElementById('seconds');
-            const bar = document.getElementById('bar');
-            
-            btn.classList.add('hidden');
-            timerArea.classList.remove('hidden');
-
-            let timeLeft = 15;
-            let progress = 0;
-
-            let countdown = setInterval(() => {
-                timeLeft--;
-                progress += (100/15);
-                
-                secSpan.innerText = timeLeft;
-                bar.style.width = progress + "%";
-                
-                if (timeLeft <= 0) {
-                    clearInterval(countdown);
-                    window.location.href = "https://wa.me/8801729125585"; 
+            let w = 0;
+            let iv = setInterval(() => {
+                w += (100/15);
+                document.getElementById('bar').style.width = w + '%';
+                if(w >= 100) {
+                    clearInterval(iv);
+                    document.getElementById('overlay').style.display = 'none';
                 }
             }, 1000);
+        }
+
+        function showStatus() {
+            alert("Unlock the app first to view Status updates!");
         }
     </script>
 </body>
